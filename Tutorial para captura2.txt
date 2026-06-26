@@ -1,0 +1,11 @@
+Tutorial para captura de dados de latência e perda de pacotes :
+
+Para obter os dados de latência você deve utilizar um ping comum indo da fonte de envio de dados ( Satelite do experimento 1 a 4 e n1 do experimento 5 a 12) :
+
+ping -c X 10.X.x.X
+
+Após completar um numero x de pings definidos no código pelo -c colete os dados da latência .
+
+Para capturar a perda de pacotes ainda com o comando ping utilize um código semelhante a linha abaixo ( obs: com esse comando os resultados so aparecerão após todos os pings ):
+
+ping -c 10 10.0.0.1 | grep -oP '\d+(?=% packet loss)'
