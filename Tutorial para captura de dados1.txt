@@ -1,0 +1,14 @@
+Tutorial para captura de dados de vazão :
+
+Em cada um dos cenários após abrir o core e estabelecer dentro dele a estruturas das imagens e códigos acima , ative a parte do no que deve receber os arquivos com o comando :
+
+iperf3 -s
+
+Do cenário 1 a 4 o receptor é a maquina n1 , do cenário 5 ao 8 e nos de distancia ( 9 ao 12 ) o receptor é o nó chamado servidor .
+Após tornas as devidas maquinas e nó receptíveis ainda com a emulação ativa utilize um comando bash usando for e  logfile para rodar o experimento a quantidade de vezes necessária ( 30 vezes foi a cota utilizada ) na fonte de envio de dados ( n1 ou servidor) . Exemplo do comando :
+
+for i in $(seq 1 30); do echo "Rodada  $i de 30..."; iperf3 -c 10.X.X.X -b 2M -t 30 --logfile arquivo_$i.txt; sleep 5; done
+
+Após a conclusão do envio de pacotes , ainda dentro do terminal da fonte de envio de dados ( n1 ou servidor ) utilize um comando semelhante ao abaixo para unir os arquivos .txt criados com os dados de vazão da rede :
+
+grep -H "receiver" arquivo_a*.txt > resumo_dados.txt
